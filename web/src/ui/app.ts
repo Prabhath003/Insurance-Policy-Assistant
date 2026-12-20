@@ -3,7 +3,15 @@
 import { answerQuestion, type AnswerResult, type TextGenerator } from "../core/answer";
 import { loadManifest, loadPayerIndex } from "../core/index-loader";
 import type { Manifest, PayerIndex } from "../core/types";
-import { config, resolveKey, USER_KEY_STORAGE, type KeySource } from "../config";
+import {
+  config,
+  MODEL_OPTIONS,
+  resolveKey,
+  resolveModel,
+  USER_KEY_STORAGE,
+  USER_MODEL_STORAGE,
+  type KeySource,
+} from "../config";
 import { GeminiClient } from "../llm/gemini";
 import { byId, el } from "./dom";
 import { renderAnswerBubble } from "./render";
@@ -37,9 +45,19 @@ function describeKeySource(source: KeySource): string {
 
 function configureLlm(): void {
   const { key, source } = resolveKey(sessionStorage, config.demoKey);
+  const model = resolveModel(sessionStorage, config.model);
   state.keySource = source;
-  state.llm = key ? new GeminiClient({ apiKey: key, model: config.model }) : null;
-  byId("key-status").textContent = describeKeySource(source);
+  state.llm = key ? new GeminiClient({ apiKey: key, model }) : null;
+  const modelNote = key ? ` Model: ${model}.` : "";
+  byId("key-status").textContent = describeKeySource(source) + modelNote;
+  const select = byId<HTMLSelectElement>("model-select");
+  select.replaceChildren(
+    ...MODEL_OPTIONS.map((m) => el("option", { value: m.id }, [m.label])),
+  );
+  if (!MODEL_OPTIONS.some((m) => m.id === model)) {
+    select.append(el("option", { value: model }, [`${model} (custom)`]));
+  }
+  select.value = model;
 }
 
 function appendMessage(node: HTMLElement): void {
@@ -116,12 +134,14 @@ function wireSettings(): void {
   byId("save-key").addEventListener("click", () => {
     const value = byId<HTMLInputElement>("user-key").value.trim();
     if (value) sessionStorage.setItem(USER_KEY_STORAGE, value);
+    sessionStorage.setItem(USER_MODEL_STORAGE, byId<HTMLSelectElement>("model-select").value);
     byId<HTMLInputElement>("user-key").value = "";
     configureLlm();
     dialog.close();
   });
   byId("clear-key").addEventListener("click", () => {
     sessionStorage.removeItem(USER_KEY_STORAGE);
+    sessionStorage.removeItem(USER_MODEL_STORAGE);
     configureLlm();
   });
 }

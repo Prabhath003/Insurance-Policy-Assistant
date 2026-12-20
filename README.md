@@ -39,8 +39,9 @@ The demo runs entirely in the browser. There is no server to sign into and no ac
      shown as is. Read the passages yourself.
    - *No relevant policy text found*: rephrase with the procedure or policy name, or check the
      payer's site.
-6. **Optional: use your own Gemini key.** Click **Gemini key**, paste a key, and choose
-   *Use this key*. It applies to this browser tab only and is cleared when you close the tab.
+6. **Optional: use your own Gemini key.** Click **Gemini key**, paste a key, choose a model, and
+   choose *Use this key*. The key and model apply to this browser tab only and are cleared when you
+   close the tab. The model list shows each model's request limits, so pick one your key can use.
    Without a key, the demo still works in passage mode.
 7. **Verify** the policy on the official payer website before you act on it.
 
