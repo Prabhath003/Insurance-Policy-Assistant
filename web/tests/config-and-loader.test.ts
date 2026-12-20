@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveKey, USER_KEY_STORAGE } from "../src/config";
+import { MODEL_OPTIONS, resolveKey, resolveModel, USER_KEY_STORAGE, USER_MODEL_STORAGE } from "../src/config";
 import { IndexLoadError, validateIndex, validateManifest } from "../src/core/index-loader";
 import { safeHttpUrl } from "../src/ui/dom";
 import { buildTestIndex } from "./fixtures";
@@ -46,5 +46,23 @@ describe("safeHttpUrl", () => {
     expect(safeHttpUrl("javascript:alert(1)")).toBeNull();
     expect(safeHttpUrl("data:text/html,x")).toBeNull();
     expect(safeHttpUrl("not a url")).toBeNull();
+  });
+});
+
+describe("resolveModel", () => {
+  const store = (model?: string) => ({ getItem: (k: string) => (k === USER_MODEL_STORAGE ? model ?? null : null) });
+  it("uses the visitor's valid choice over the build default", () => {
+    expect(resolveModel(store("gemini-3.8-flash"), "gemini-3.5-flash-lite")).toBe("gemini-3.8-flash");
+  });
+  it("falls back to the build default when nothing is stored", () => {
+    expect(resolveModel(store(), "gemini-3.5-flash-lite")).toBe("gemini-3.5-flash-lite");
+    expect(resolveModel(null, "x-default")).toBe("x-default");
+  });
+  it("rejects values that are not Gemini model ids", () => {
+    expect(resolveModel(store("../../etc"), "d")).toBe("d");
+    expect(resolveModel(store("https://evil.example"), "d")).toBe("d");
+  });
+  it("offers the default model in the options list", () => {
+    expect(MODEL_OPTIONS.some((m) => m.id === "gemini-3.5-flash-lite")).toBe(true);
   });
 });

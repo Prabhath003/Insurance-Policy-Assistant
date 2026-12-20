@@ -53,3 +53,38 @@ dialog label { display: flex; flex-direction: column; align-items: stretch; }
 .dialog-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .site-footer { margin-top: auto; border-top: 1px solid var(--border); }
+
+/* ---- Walkthrough landing page ---- */
+.landing main, .landing .hero { width: min(900px, 100%); margin: 0 auto; box-sizing: border-box; padding: 1rem; }
+.hero { padding-top: 2.5rem; }
+.hero h1 { font-size: 2.2rem; margin: 0.25rem 0 0.5rem; }
+.eyebrow { color: var(--accent); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; margin: 0; }
+.lead { font-size: 1.1rem; max-width: 60ch; }
+.cta-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.25rem; }
+.button { display: inline-block; padding: 0.65rem 1.1rem; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; border: 1px solid var(--accent); font-weight: 600; }
+.button.secondary { background: transparent; color: var(--accent); }
+.button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.landing h2 { font-size: 1.4rem; margin-top: 2.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+.steps { padding-left: 0; list-style: none; counter-reset: step; }
+.steps li { counter-increment: step; position: relative; padding: 0.25rem 0 0.25rem 2.6rem; margin-bottom: 0.9rem; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0.1rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; }
+.steps h3, .cards h3 { font-size: 1rem; margin: 0 0 0.2rem; }
+.steps p, .cards p { margin: 0; color: var(--muted); }
+.cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; }
+.cards li { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; }
+.landing ul:not(.cards) { padding-left: 1.2rem; }
+.crumbs { margin: 0.5rem 0 0; font-size: 0.9rem; }
+.crumbs a { color: var(--accent); }
+.landing .site-footer a, .site-footer a { color: var(--accent); }
+
+/* ---- Gemini key status banner (visible before the first question) ---- */
+.key-banner { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding: 0.7rem 0.9rem; border-radius: 10px; border: 1px solid var(--border); background: var(--card); margin: 0.75rem 0; }
+.key-banner > div { flex: 1 1 260px; }
+.key-banner .status { display: block; color: var(--muted); font-size: 0.88rem; }
+.key-dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--muted); flex: none; }
+.key-banner[data-state="demo"], .key-banner[data-state="visitor"] { border-color: #2e7d32; }
+.key-banner[data-state="demo"] .key-dot, .key-banner[data-state="visitor"] .key-dot { background: #2e7d32; }
+.key-banner[data-state="none"] { border-color: var(--warn-fg); background: var(--warn-bg); }
+.key-banner[data-state="none"] .key-dot { background: var(--warn-fg); }
+.key-banner[data-state="rejected"] { border-color: var(--error); }
+.key-banner[data-state="rejected"] .key-dot { background: var(--error); }

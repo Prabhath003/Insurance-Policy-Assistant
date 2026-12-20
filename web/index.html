@@ -3,69 +3,101 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Only this origin and Google's Generative Language API may be contacted. Note: GitHub Pages
-         cannot send response headers, so frame-ancestors (clickjacking) cannot be set here. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none';"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="description" content="Ask grounded questions about insurance coverage policies. Browser-only demo." />
-    <title>Insurance Policy Assistant (demo)</title>
+    <meta name="description" content="Insurance Policy Assistant: how it works, how to use it, and a link to the live browser demo." />
+    <title>Insurance Policy Assistant: walkthrough</title>
     <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/styles.css" />
   </head>
-  <body>
-    <header class="site-header">
+  <body class="landing">
+    <header class="hero">
+      <p class="eyebrow">Browser-only demo · not medical or legal advice</p>
       <h1>Insurance Policy Assistant</h1>
-      <p class="tagline">Ask coverage questions. Every answer cites the policy text it used.</p>
-      <div class="toolbar">
-        <label>
-          Payer
-          <select id="payer" aria-describedby="payer-disclaimer"></select>
-        </label>
-        <button id="open-settings" type="button" class="secondary">Gemini key</button>
-      </div>
-      <p id="payer-disclaimer" class="disclaimer"></p>
-      <p id="key-status" class="status" aria-live="polite"></p>
+      <p class="lead">
+        Doctors, clinics and hospital staff ask coverage questions in plain language. The assistant
+        answers from the published policy text and cites the exact section it used, so you can check
+        a procedure or drug before treatment or billing.
+      </p>
+      <p class="cta-row">
+        <a class="button" href="demo/">Open the live demo</a>
+        <a class="button secondary" href="https://github.com/Prabhath003/Insurance-Policy-Assistant#readme">Read the repository README</a>
+      </p>
     </header>
 
     <main>
-      <p id="load-error" class="error" role="alert" hidden></p>
-      <section id="messages" class="messages" aria-live="polite" aria-label="Conversation"></section>
-      <form id="ask-form" class="ask" hidden>
-        <label for="question" class="sr-only">Your question</label>
-        <input id="question" name="question" type="text" autocomplete="off" maxlength="500"
-          placeholder="e.g. How many physical therapy visits are covered per year?" required />
-        <button id="send" type="submit">Ask</button>
-        <div id="examples" class="examples" aria-label="Example questions"></div>
-      </form>
-    </main>
+      <section aria-labelledby="walkthrough">
+        <h2 id="walkthrough">Walkthrough</h2>
+        <ol class="steps">
+          <li>
+            <h3>Open the demo</h3>
+            <p>Select <strong>Open the live demo</strong>. The page loads the policy index for the selected payer. This takes a second or two.</p>
+          </li>
+          <li>
+            <h3>Choose a payer</h3>
+            <p>Pick a payer in the dropdown. Read the disclaimer shown under it: each payer has its own text and date.</p>
+          </li>
+          <li>
+            <h3>Ask a question</h3>
+            <p>Type a question with the procedure, drug or policy name, or click an example. For example: <em>How many physical therapy visits are covered per year?</em></p>
+          </li>
+          <li>
+            <h3>Read the cited answer</h3>
+            <p>Each claim carries a marker such as <code>[S1]</code>. The Sources list gives the policy ID, the section path and a link to the official page.</p>
+          </li>
+          <li>
+            <h3>Check the status line</h3>
+            <p>It tells you how the answer was produced: a generated answer, matching passages only, or nothing relevant found.</p>
+          </li>
+          <li>
+            <h3>Optional: add your own Gemini key</h3>
+            <p>Use <strong>Gemini key</strong> to paste your own key. It stays in this browser tab only and is cleared when you close the tab.</p>
+          </li>
+        </ol>
+      </section>
 
-    <dialog id="settings" aria-labelledby="settings-title">
-      <h2 id="settings-title">Gemini API key</h2>
-      <p>
-        Optional. Paste your own key to enable generated answers for this browser tab only.
-        It is stored in sessionStorage, is never sent to this site's servers, and is cleared when
-        you close the tab. Demo builds may already include a key.
-      </p>
-      <label>
-        Key
-        <input id="user-key" type="password" autocomplete="off" spellcheck="false" />
-      </label>
-      <div class="dialog-actions">
-        <button id="save-key" type="button">Use this key</button>
-        <button id="clear-key" type="button" class="secondary">Clear my key</button>
-        <button id="close-settings" type="button" class="secondary">Close</button>
-      </div>
-    </dialog>
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <ul class="cards">
+          <li>
+            <h3>Policies become a searchable index</h3>
+            <p>Published policy pages are saved as reviewable Markdown, split into sections, and indexed with BM25 keyword ranking. The index is built ahead of time, so the site needs no server.</p>
+          </li>
+          <li>
+            <h3>Retrieval first, then generation</h3>
+            <p>The top matching passages are chosen for each question. A language model (Google Gemini) writes the answer from those passages only. If no passage matches, the assistant says so and does not guess.</p>
+          </li>
+          <li>
+            <h3>Graceful fallback</h3>
+            <p>Without a key, or if the model is unavailable, you still get the matching policy passages with citations.</p>
+          </li>
+          <li>
+            <h3>Add another insurer by configuration</h3>
+            <p>A payer is a small JSON file plus a reviewed corpus. No code changes are needed. See <em>Adding another insurer</em> in the README.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="limits">
+        <h2 id="limits">Limits and privacy</h2>
+        <ul>
+          <li>Answers summarise the loaded policy text. Confirm coverage on the official payer website before treatment or a claim.</li>
+          <li>The demo does not check a specific member's eligibility or claim status.</li>
+          <li>Do not enter patient-identifying information. Questions are sent to Google's Gemini API when a key is in use.</li>
+          <li>The <strong>sample</strong> payer uses invented policies for demonstration. It is not UHC content.</li>
+        </ul>
+      </section>
+    </main>
 
     <footer class="site-footer">
       <p>
-        Demo only. Not medical or legal advice. Verify coverage on the official payer website before
-        treatment or claims. Source code and data pipeline are documented in the repository README.
+        Insurance Policy Assistant · <a href="demo/">Live demo</a> ·
+        <a href="https://github.com/Prabhath003/Insurance-Policy-Assistant">Source on GitHub</a> ·
+        MIT licensed
       </p>
     </footer>
-
-    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

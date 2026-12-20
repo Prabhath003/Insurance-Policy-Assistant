@@ -2,8 +2,12 @@
 
 ## 1. What gets deployed
 
-The browser demo, built by Vite, is published to GitHub Pages from `main`. Its URL is
-`https://<owner>.github.io/<repository>/`. The build sets the Vite base path to
+The site, built by Vite, is published to GitHub Pages from `main`. It has two pages:
+
+- `https://<owner>.github.io/<repository>/`: the walkthrough (how it works, how to use it, limits).
+- `https://<owner>.github.io/<repository>/demo/`: the interactive demo.
+
+The URL pattern is `https://<owner>.github.io/<repository>/`. The build sets the Vite base path to
 `/<repository>/` automatically, so the URL stays correct if the repository is renamed.
 
 For this repository that is `https://prabhath003.github.io/Insurance-Policy-Assistant/`.
@@ -78,7 +82,7 @@ Dependabot (`.github/dependabot.yml`) opens weekly update PRs for pip, npm and A
 
 ## 8. Verifying a deployment
 
-- Open the Pages URL. The payer selector should list the loaded payers and the header should
+- Open `/demo/` on the Pages URL. The payer selector should list the loaded payers and the header should
   show the key source.
 - Ask a question from the examples. Confirm the answer cites `[S1]` and that the source links
   point to HTTPS URLs.

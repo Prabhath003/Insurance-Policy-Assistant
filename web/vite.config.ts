@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 
 // GitHub Pages serves project sites under /<repo-name>/. CI sets VITE_BASE_PATH from the
@@ -11,6 +12,13 @@ export default defineConfig({
     sourcemap: false,
     outDir: "dist",
     emptyOutDir: true,
+    rollupOptions: {
+      // "/" is the walkthrough; "/demo/" is the interactive app.
+      input: {
+        main: resolve(__dirname, "index.html"),
+        demo: resolve(__dirname, "demo/index.html"),
+      },
+    },
   },
   server: { port: 5173 },
 });

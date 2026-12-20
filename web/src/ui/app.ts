@@ -3,7 +3,15 @@
 import { answerQuestion, type AnswerResult, type TextGenerator } from "../core/answer";
 import { loadManifest, loadPayerIndex } from "../core/index-loader";
 import type { Manifest, PayerIndex } from "../core/types";
-import { config, resolveKey, USER_KEY_STORAGE, type KeySource } from "../config";
+import {
+  config,
+  MODEL_OPTIONS,
+  resolveKey,
+  resolveModel,
+  USER_KEY_STORAGE,
+  USER_MODEL_STORAGE,
+  type KeySource,
+} from "../config";
 import { GeminiClient } from "../llm/gemini";
 import { byId, el } from "./dom";
 import { renderAnswerBubble } from "./render";
@@ -24,22 +32,55 @@ interface AppState {
 
 const state: AppState = { manifest: null, index: null, llm: null, keySource: "none", busy: false };
 
-function describeKeySource(source: KeySource): string {
-  switch (source) {
-    case "visitor":
-      return "Using your own Gemini key (this tab only).";
-    case "demo":
-      return "Using the demo Gemini key baked into this site build.";
-    default:
-      return "No Gemini key set: answers show matching passages without generation.";
-  }
+
+type KeyBannerState = "demo" | "visitor" | "none" | "rejected";
+
+function setKeyBanner(state: KeyBannerState, detail: string): void {
+  const titles: Record<KeyBannerState, string> = {
+    demo: "Gemini key: demo key active",
+    visitor: "Gemini key: your key active",
+    none: "Gemini key: not set (passage mode)",
+    rejected: "Gemini key rejected",
+  };
+  const banner = byId("key-banner");
+  banner.dataset.state = state;
+  byId("key-title").textContent = titles[state];
+  byId("key-status").textContent = detail;
 }
 
 function configureLlm(): void {
   const { key, source } = resolveKey(sessionStorage, config.demoKey);
+  const model = resolveModel(sessionStorage, config.model);
   state.keySource = source;
-  state.llm = key ? new GeminiClient({ apiKey: key, model: config.model }) : null;
-  byId("key-status").textContent = describeKeySource(source);
+  state.llm = key ? new GeminiClient({ apiKey: key, model }) : null;
+  const select = byId<HTMLSelectElement>("model-select");
+  select.replaceChildren(...MODEL_OPTIONS.map((m) => el("option", { value: m.id }, [m.label])));
+  if (!MODEL_OPTIONS.some((m) => m.id === model)) {
+    select.append(el("option", { value: model }, [`${model} (custom)`]));
+  }
+  select.value = model;
+
+  if (source === "none") {
+    setKeyBanner("none", "Answers show matching policy passages. Add a key to get generated answers.");
+  } else {
+    const who = source === "visitor" ? "Your key" : "The demo key";
+    setKeyBanner(
+      source,
+      `${who} is configured. Model: ${model}. It is checked when you ask the first question.`,
+    );
+  }
+}
+
+/** If Gemini refuses the key, say so in the banner instead of silently falling back. */
+function reportKeyProblem(result: AnswerResult): void {
+  const warning = result.warnings.find((w) => /HTTP 40[13]/.test(w));
+  if (warning) {
+    setKeyBanner(
+      "rejected",
+      "Gemini refused the request (" + (warning.match(/HTTP \d+/)?.[0] ?? "auth error") +
+        "). Check the key and model in Change key or model. Passages are shown meanwhile.",
+    );
+  }
 }
 
 function appendMessage(node: HTMLElement): void {
@@ -76,6 +117,7 @@ async function ask(question: string): Promise<void> {
   } finally {
     setBusy(false);
   }
+  reportKeyProblem(result);
   pending.replaceWith(renderAnswerBubble(result));
   byId<HTMLInputElement>("question").focus();
 }
@@ -112,16 +154,19 @@ function renderExamples(): void {
 function wireSettings(): void {
   const dialog = byId<HTMLDialogElement>("settings");
   byId("open-settings").addEventListener("click", () => dialog.showModal());
+  byId("banner-settings").addEventListener("click", () => dialog.showModal());
   byId("close-settings").addEventListener("click", () => dialog.close());
   byId("save-key").addEventListener("click", () => {
     const value = byId<HTMLInputElement>("user-key").value.trim();
     if (value) sessionStorage.setItem(USER_KEY_STORAGE, value);
+    sessionStorage.setItem(USER_MODEL_STORAGE, byId<HTMLSelectElement>("model-select").value);
     byId<HTMLInputElement>("user-key").value = "";
     configureLlm();
     dialog.close();
   });
   byId("clear-key").addEventListener("click", () => {
     sessionStorage.removeItem(USER_KEY_STORAGE);
+    sessionStorage.removeItem(USER_MODEL_STORAGE);
     configureLlm();
   });
 }

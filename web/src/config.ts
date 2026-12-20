@@ -12,6 +12,26 @@
  */
 
 export const USER_KEY_STORAGE = "pa.userGeminiKey";
+export const USER_MODEL_STORAGE = "pa.userGeminiModel";
+
+/** Models offered in the settings dialog. Limits are the free-tier RPM / RPD from our quota table. */
+export const MODEL_OPTIONS: readonly { id: string; label: string }[] = [
+  { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite (15 RPM, 500 RPD; default)" },
+  { id: "gemini-3.1-flash-lite", label: "Gemini 3.1 Flash-Lite (15 RPM, 500 RPD)" },
+  { id: "gemini-3.6-flash", label: "Gemini 3.6 Flash (5 RPM, 20 RPD; stronger answers)" },
+  { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash (5 RPM, 20 RPD; strongest)" },
+];
+
+const MODEL_ID = /^gemini-[a-z0-9][a-z0-9.-]{0,63}$/;
+
+/** Visitor's model choice wins if it looks like a Gemini model id; otherwise the build default. */
+export function resolveModel(
+  storage: Pick<Storage, "getItem"> | null,
+  buildDefault: string,
+): string {
+  const chosen = storage?.getItem(USER_MODEL_STORAGE)?.trim();
+  return chosen && MODEL_ID.test(chosen) ? chosen : buildDefault;
+}
 
 export type KeySource = "visitor" | "demo" | "none";
 
