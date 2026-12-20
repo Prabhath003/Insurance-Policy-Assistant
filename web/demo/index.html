@@ -27,7 +27,14 @@
         <button id="open-settings" type="button" class="secondary">Gemini key</button>
       </div>
       <p id="payer-disclaimer" class="disclaimer"></p>
-      <p id="key-status" class="status" aria-live="polite"></p>
+      <div id="key-banner" class="key-banner" data-state="checking" role="status" aria-live="polite">
+        <span class="key-dot" aria-hidden="true"></span>
+        <div>
+          <strong id="key-title">Checking Gemini key…</strong>
+          <span id="key-status" class="status"></span>
+        </div>
+        <button id="banner-settings" type="button" class="secondary">Change key or model</button>
+      </div>
     </header>
 
     <main>

@@ -76,3 +76,15 @@ dialog label { display: flex; flex-direction: column; align-items: stretch; }
 .crumbs { margin: 0.5rem 0 0; font-size: 0.9rem; }
 .crumbs a { color: var(--accent); }
 .landing .site-footer a, .site-footer a { color: var(--accent); }
+
+/* ---- Gemini key status banner (visible before the first question) ---- */
+.key-banner { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding: 0.7rem 0.9rem; border-radius: 10px; border: 1px solid var(--border); background: var(--card); margin: 0.75rem 0; }
+.key-banner > div { flex: 1 1 260px; }
+.key-banner .status { display: block; color: var(--muted); font-size: 0.88rem; }
+.key-dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--muted); flex: none; }
+.key-banner[data-state="demo"], .key-banner[data-state="visitor"] { border-color: #2e7d32; }
+.key-banner[data-state="demo"] .key-dot, .key-banner[data-state="visitor"] .key-dot { background: #2e7d32; }
+.key-banner[data-state="none"] { border-color: var(--warn-fg); background: var(--warn-bg); }
+.key-banner[data-state="none"] .key-dot { background: var(--warn-fg); }
+.key-banner[data-state="rejected"] { border-color: var(--error); }
+.key-banner[data-state="rejected"] .key-dot { background: var(--error); }
