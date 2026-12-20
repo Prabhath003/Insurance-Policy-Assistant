@@ -1,0 +1,26 @@
+name: Add a payer
+description: Request support for another insurer's published policies
+labels: [payer]
+body:
+  - type: input
+    id: payer
+    attributes:
+      label: Payer name
+    validations:
+      required: true
+  - type: textarea
+    id: urls
+    attributes:
+      label: Public policy index URLs (https only)
+      description: Only publicly accessible pages. Do not include member or login-only content.
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Checks
+      options:
+        - label: The pages are public and the site's robots.txt and terms allow automated access for this purpose
+          required: true
+        - label: I understand the answers are not medical or legal advice
+          required: true

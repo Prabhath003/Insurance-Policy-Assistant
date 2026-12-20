@@ -1,0 +1,34 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the question you asked (if any) and the answer status shown.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open the demo\n2. Choose payer ...\n3. Ask ..."
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did this happen?
+      options: [Browser demo, CLI, Ingestion, CI/CD, Other]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: "Shown in the footer (demo) or `policy-assistant --version` (CLI)."

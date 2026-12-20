@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "insurance-policy-assistant"
+version = "1.0.0"
+description = "Payer-agnostic, grounded Q&A over insurance coverage policies (UHC first)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Prabhath Chellingi" }]
+dependencies = ["httpx>=0.28,<1", "rich>=14,<15"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10", "black>=26,<27", "flake8>=7,<8", "mypy>=1.19,<2"]
+
+[project.scripts]
+policy-assistant = "policy_assistant.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311", "py312"]
+extend-exclude = "/(\\.venv|web/node_modules)/"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+files = ["src/policy_assistant"]
+warn_unused_configs = true

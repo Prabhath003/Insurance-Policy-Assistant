@@ -1,0 +1,9 @@
+{
+  "id": "sample",
+  "name": "SAMPLE payer (illustrative, not real policy text)",
+  "disclaimer": "SAMPLE DATA. The policies in this demo are invented for illustration and are not any insurer's real coverage rules. Do not use for clinical or billing decisions.",
+  "seeds": [],
+  "allowed_prefixes": [],
+  "max_pages": 1,
+  "request_delay_seconds": 0
+}

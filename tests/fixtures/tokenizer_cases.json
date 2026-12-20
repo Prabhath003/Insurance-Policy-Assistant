@@ -1,0 +1,63 @@
+{
+  "tokenizerVersion": "v1",
+  "cases": [
+    {
+      "input": "How many physical therapy visits are covered per year?",
+      "tokens": [
+        "many",
+        "physical",
+        "therapy",
+        "visits",
+        "covered",
+        "per",
+        "year"
+      ]
+    },
+    {
+      "input": "MRI, lumbar-spine: 6 weeks!",
+      "tokens": [
+        "mri",
+        "lumbar",
+        "spine",
+        "weeks"
+      ]
+    },
+    {
+      "input": "The Biologic's PASI-50 score (>= 50%)",
+      "tokens": [
+        "biologic",
+        "pasi",
+        "50",
+        "score",
+        "50"
+      ]
+    },
+    {
+      "input": "",
+      "tokens": []
+    },
+    {
+      "input": "a an of to",
+      "tokens": []
+    },
+    {
+      "input": "Naïve café — COVID-19 vaccine",
+      "tokens": [
+        "na",
+        "ve",
+        "caf",
+        "covid",
+        "19",
+        "vaccine"
+      ]
+    },
+    {
+      "input": "Ünïcode ignored? ABC123xyz",
+      "tokens": [
+        "code",
+        "ignored",
+        "abc123xyz"
+      ]
+    }
+  ]
+}
