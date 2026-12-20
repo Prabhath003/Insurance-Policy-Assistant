@@ -116,7 +116,7 @@ make ci
 | Variable | Used by | Purpose |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | CLI | Enables generated answers |
-| `GEMINI_MODEL` | CLI, browser build | Model id (default `gemini-3.8-flash`) |
+| `GEMINI_MODEL` | CLI, browser build | Model id (default `gemini-3.5-flash-lite`) |
 | `VITE_GEMINI_API_KEY` | Browser build | Demo key baked into the static site (public; see below) |
 | `VITE_BASE_PATH` | Browser build | Pages sub-path; CI sets it to `/<repo>/` |
 | `PAYERS_DIR`, `CORPUS_DIR`, `INDEX_DIR` | CLI | Paths (defaults in `.env.example`) |

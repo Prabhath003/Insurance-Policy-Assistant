@@ -6,6 +6,12 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Default Gemini model is now `gemini-3.5-flash-lite`. Among the text models in our quota
+  table it has the highest limits (15 RPM, 250K TPM, 500 RPD). The previous default was
+  unverified. Set `GEMINI_MODEL` to override.
+
 ## [1.0.0] - 2026-12-20
 
 ### Added

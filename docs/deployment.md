@@ -17,8 +17,10 @@ continue to apply.
 2. **Settings → Environments → github-pages.** Optionally restrict deployments to `main`.
 3. **Settings → Secrets and variables → Actions:**
    - Secret `GEMINI_API_KEY`: the restricted Gemini key (see section 3).
-   - Variable `GEMINI_MODEL` (optional): for example `gemini-3.8-flash`. If it is unset, the
-     default in `web/src/config.ts` is used.
+   - Variable `GEMINI_MODEL` (optional). If it is set, it overrides the default in
+     `web/src/config.ts`, so check that it is not still an older model id. The default is
+     `gemini-3.5-flash-lite`, which has the highest limits (15 RPM, 250K TPM, 500 RPD) among our
+     text models. Smaller models answer with less depth, so review answer quality after changing it.
 4. **Settings → Branches → Branch protection for `main`:**
    - Require pull requests before merging, with at least one approval.
    - Require status checks: `CI passed`, `Dependency review`.
