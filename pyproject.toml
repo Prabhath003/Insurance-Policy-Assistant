@@ -13,7 +13,7 @@ authors = [{ name = "Prabhath Chellingi" }]
 dependencies = ["httpx>=0.28,<1", "rich>=14,<15"]
 
 [project.optional-dependencies]
-dev = ["pytest>=9,<10", "black>=26,<27", "flake8>=7,<8", "mypy>=1.19,<2"]
+dev = ["pytest>=9,<10", "black>=26,<27", "flake8>=7,<8", "mypy>=1.19,<3"]
 
 [project.scripts]
 policy-assistant = "policy_assistant.cli:main"
