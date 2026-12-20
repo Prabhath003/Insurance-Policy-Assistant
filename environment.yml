@@ -26,7 +26,7 @@ dependencies:
       - anyio==4.12.1
       - black==26.3.1
       - certifi==2026.2.25
-      - click==8.3.1
+      - click==8.5.1
       - flake8==7.3.0
       - h11==0.16.0
       - httpcore==1.0.9
