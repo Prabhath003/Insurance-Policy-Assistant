@@ -38,6 +38,6 @@ export function appBaseUrl(): string {
 
 export const config = {
   demoKey: import.meta.env.VITE_GEMINI_API_KEY as string | undefined,
-  model: (import.meta.env.VITE_GEMINI_MODEL as string | undefined) || "gemini-3.8-flash",
+  model: (import.meta.env.VITE_GEMINI_MODEL as string | undefined) || "gemini-3.5-flash-lite",
   baseUrl: appBaseUrl(),
 };
