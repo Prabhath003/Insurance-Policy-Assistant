@@ -13,7 +13,8 @@
 - **Ingest (`ingest.yml`)** runs monthly or on demand and uploads the crawled corpus as an
   artifact. It never pushes; a maintainer reviews and commits. This keeps policy text changes
   reviewable.
-- **Security scanning:** CodeQL (Python and TypeScript) weekly and per PR; dependency review
+- **Security scanning:** code scanning uses the repository's CodeQL default setup. An advanced
+  `codeql.yml` workflow conflicts with it and is not used. Dependency review
   blocks high-severity vulnerable dependencies in PRs; Dependabot updates pip, npm and
   Actions weekly.
 - **Actions are pinned to major versions** and updated by Dependabot. Pinning to full SHAs

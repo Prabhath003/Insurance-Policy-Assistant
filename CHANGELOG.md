@@ -18,8 +18,8 @@ All notable changes are documented here. The format follows
 - CLI: `ingest`, `build`, `ask`, `validate`.
 - Polite, bounded crawler: robots.txt, rate limiting, page cap, prefix allow-list, fail-closed.
 - Shared tokenizer contract and BM25 golden fixtures, tested in both languages.
-- CI (Python 3.11/3.12, Node 20/22), GitHub Pages deploy, monthly ingest workflow, CodeQL,
-  dependency review and Dependabot.
+- CI (Python 3.11/3.12, Node 20/22), GitHub Pages deploy, monthly ingest workflow,
+  dependency review and Dependabot. Code scanning uses the repository's CodeQL default setup.
 - Documentation: README, HLD, LLD, ADRs, deployment, adding a payer, operations, contributing.
 
 ### Changed

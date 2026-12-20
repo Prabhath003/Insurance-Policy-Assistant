@@ -21,7 +21,7 @@ continue to apply.
      default in `web/src/config.ts` is used.
 4. **Settings → Branches → Branch protection for `main`:**
    - Require pull requests before merging, with at least one approval.
-   - Require status checks: `CI passed`, `CodeQL`, `Dependency review`.
+   - Require status checks: `CI passed`, `Dependency review`.
    - Require branches to be up to date, and require conversation resolution.
    - Block force pushes and deletions.
 
@@ -61,7 +61,6 @@ interrupted.
 
 | Workflow | Trigger | Purpose |
 | --- | --- | --- |
-| `codeql.yml` | PR, push, weekly | Static security analysis (Python and TypeScript) |
 | `dependency-review.yml` | PR | Fails on high-severity vulnerable dependencies |
 | `ingest.yml` | Monthly, or on demand | Crawls a payer and uploads the corpus artifact for review |
 

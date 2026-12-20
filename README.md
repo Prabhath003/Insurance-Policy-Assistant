@@ -84,7 +84,7 @@ outage, or no match); no server; strict content security policy; payer added by 
 | `web/` | Browser demo (TypeScript + Vite) |
 | `tests/` | Python tests and cross-language fixtures |
 | `docs/` | Architecture, ADRs, deployment, operations, payer guide |
-| `.github/` | CI, Pages deploy, ingest, CodeQL, dependency review, templates |
+| `.github/` | CI, Pages deploy, ingest, dependency review, templates |
 
 ## Run it locally
 
@@ -143,7 +143,7 @@ Full guide: [docs/adding-a-payer.md](docs/adding-a-payer.md).
 
 - **Pull requests** run CI (`.github/workflows/ci.yml`): black, flake8, strict mypy, pytest on
   Python 3.11 and 3.12; typecheck, tests with coverage thresholds and a production build on
-  Node 20 and 22. CI does not receive secrets. CodeQL and dependency review also run on PRs.
+  Node 20 and 22. CI does not receive secrets. Dependency review also runs on PRs. Code scanning uses the repository's CodeQL default setup.
 - **Merges to `main`** deploy the demo to GitHub Pages (`.github/workflows/pages.yml`).
 - **Monthly** the ingest workflow crawls payer pages and uploads a corpus artifact for review.
 - Dependabot keeps pip, npm and Actions dependencies current.

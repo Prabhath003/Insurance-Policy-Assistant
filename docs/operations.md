@@ -73,7 +73,7 @@ Expected during quota exhaustion or an outage. Users still get cited passages. A
 | Refresh each payer corpus | Monthly (automated) | Ingest workflow, then review the artifact diff in a PR |
 | Review Dependabot PRs | Weekly | Merge after CI is green |
 | Rotate the Gemini key | Yearly, or on suspicion | Section 4 of the deployment guide |
-| Review CodeQL alerts | Weekly | Security tab |
+| Review code scanning alerts | Weekly | Security tab |
 | Confirm the disclaimer still matches the payer's wording | On each refresh | Edit `payers/<id>.json` |
 
 ## Data retention and privacy
