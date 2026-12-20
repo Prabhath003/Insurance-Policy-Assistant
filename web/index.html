@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Only this origin and Google's Generative Language API may be contacted. Note: GitHub Pages
+         cannot send response headers, so frame-ancestors (clickjacking) cannot be set here. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none';"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="description" content="Ask grounded questions about insurance coverage policies. Browser-only demo." />
+    <title>Insurance Policy Assistant (demo)</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Insurance Policy Assistant</h1>
+      <p class="tagline">Ask coverage questions. Every answer cites the policy text it used.</p>
+      <div class="toolbar">
+        <label>
+          Payer
+          <select id="payer" aria-describedby="payer-disclaimer"></select>
+        </label>
+        <button id="open-settings" type="button" class="secondary">Gemini key</button>
+      </div>
+      <p id="payer-disclaimer" class="disclaimer"></p>
+      <p id="key-status" class="status" aria-live="polite"></p>
+    </header>
+
+    <main>
+      <p id="load-error" class="error" role="alert" hidden></p>
+      <section id="messages" class="messages" aria-live="polite" aria-label="Conversation"></section>
+      <form id="ask-form" class="ask" hidden>
+        <label for="question" class="sr-only">Your question</label>
+        <input id="question" name="question" type="text" autocomplete="off" maxlength="500"
+          placeholder="e.g. How many physical therapy visits are covered per year?" required />
+        <button id="send" type="submit">Ask</button>
+        <div id="examples" class="examples" aria-label="Example questions"></div>
+      </form>
+    </main>
+
+    <dialog id="settings" aria-labelledby="settings-title">
+      <h2 id="settings-title">Gemini API key</h2>
+      <p>
+        Optional. Paste your own key to enable generated answers for this browser tab only.
+        It is stored in sessionStorage, is never sent to this site's servers, and is cleared when
+        you close the tab. Demo builds may already include a key.
+      </p>
+      <label>
+        Key
+        <input id="user-key" type="password" autocomplete="off" spellcheck="false" />
+      </label>
+      <div class="dialog-actions">
+        <button id="save-key" type="button">Use this key</button>
+        <button id="clear-key" type="button" class="secondary">Clear my key</button>
+        <button id="close-settings" type="button" class="secondary">Close</button>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <p>
+        Demo only. Not medical or legal advice. Verify coverage on the official payer website before
+        treatment or claims. Source code and data pipeline are documented in the repository README.
+      </p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+# Continuous integration: runs on every pull request and every push to main.
+# This workflow NEVER receives repository secrets, so pull requests from forks are safe.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  python:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Format check (black)
+        run: black --check src tests
+      - name: Lint (flake8)
+        run: flake8 src tests
+      - name: Type check (mypy, strict)
+        run: mypy
+      - name: Tests
+        run: pytest -q
+      - name: Validate payer configs and corpus
+        run: policy-assistant validate
+      - name: Build sample index (smoke test of the pipeline)
+        env:
+          INDEX_DIR: ${{ runner.temp }}/index
+        run: policy-assistant build --payer sample
+
+  web:
+    name: Web (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 22]
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install Python package (to build the index data the web app serves)
+        run: pip install -e .
+        working-directory: .
+      - name: Build index data
+        run: policy-assistant build --payer sample
+        working-directory: .
+        env:
+          INDEX_DIR: web/public/data
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Test with coverage
+        run: npm run test:coverage
+      - name: Production build (no API key in CI; see pages.yml)
+        run: npm run build
+        env:
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+
+  # Single required status check for branch protection.
+  ci-success:
+    name: CI passed
+    if: always()
+    needs: [python, web]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Verify all jobs succeeded
+        run: |
+          if [[ "${{ needs.python.result }}" != "success" || "${{ needs.web.result }}" != "success" ]]; then
+            echo "Python: ${{ needs.python.result }}  Web: ${{ needs.web.result }}"
+            exit 1
+          fi

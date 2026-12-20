@@ -1,0 +1,11 @@
+{
+  "id": "uhc",
+  "name": "UnitedHealthcare Commercial Medical Drug Policies",
+  "disclaimer": "Answers summarise UnitedHealthcare commercial medical drug policies as ingested on the date shown in the corpus. They are not medical or legal advice. Always confirm coverage on the official UHC provider site before a procedure or claim.",
+  "seeds": [
+    "https://www.uhcprovider.com/en/policies-protocols/commercial-policies/commercial-medical-drug-policies.html"
+  ],
+  "allowed_prefixes": ["/en/policies-protocols/commercial-policies/"],
+  "max_pages": 50,
+  "request_delay_seconds": 2.0
+}

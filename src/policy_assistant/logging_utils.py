@@ -2,7 +2,7 @@
 # Copyright (c) 2025 Backend
 # All rights reserved.
 #
-# Developed by: 
+# Developed by:
 # Author: Prabhath Chellingi
 # GitHub: https://github.com/Prabhath003
 # Contact: prabhathchellingi2003@gmail.com
@@ -12,13 +12,13 @@
 # -----------------------------------------------------------------------------
 
 """
-Logging utility for the Gmail Connector application.
+Logging utilities for the Insurance Policy Assistant.
 
 Provides modular loggers that write detailed logs into rotating files,
 automatically named based on the calling file, its directory, or a user-specified name.
 
 Log files are saved in the `logs/` directory with preserved directory structure
-(e.g., src/core/agent.py -> logs/src/core/agent.log) and rotate after reaching 100 MB (up to 5 backups).
+(e.g., src/core/agent.py -> logs/src/core/agent.log), rotating at 100 MB (5 backups).
 
 Each log entry includes:
 - Timestamp
@@ -45,7 +45,7 @@ _console_logger = None
 USE_RICH_HANDLER = True
 
 
-def _configure_root_logger():
+def _configure_root_logger() -> None:
     """Configure root logger to prevent library interference"""
     global _ROOT_LOGGER_CONFIGURED
 
@@ -60,12 +60,12 @@ def _configure_root_logger():
         if isinstance(handler, logging.StreamHandler) and not isinstance(
             handler, RotatingFileHandler
         ):
-            root_logger.removeHandler(handler)  # type: ignore
+            root_logger.removeHandler(handler)
 
     # Set root logger level to WARNING to reduce noise from libraries
     root_logger.setLevel(logging.WARNING)
 
-    _ROOT_LOGGER_CONFIGURED = True  # type: ignore
+    _ROOT_LOGGER_CONFIGURED = True
 
 
 def _create_logger(module_name: str, log_path: Optional[str] = None) -> logging.Logger:
@@ -74,7 +74,8 @@ def _create_logger(module_name: str, log_path: Optional[str] = None) -> logging.
 
     Args:
         module_name (str): Name to assign to the logger (used for naming the log file).
-        log_path (str, optional): Relative path for the log file. If None, uses module_name directly.
+        log_path (str, optional): Relative path for the log file.
+            If None, uses module_name directly.
 
     Returns:
         logging.Logger: Configured logger instance.
@@ -115,7 +116,10 @@ def _create_logger(module_name: str, log_path: Optional[str] = None) -> logging.
 
         # Set a detailed formatter
         formatter = logging.Formatter(
-            fmt="%(asctime)s | %(levelname)s | %(name)s | %(filename)s:%(lineno)d | %(funcName)s() | %(message)s",
+            fmt=(
+                "%(asctime)s | %(levelname)s | %(name)s | "
+                "%(filename)s:%(lineno)d | %(funcName)s() | %(message)s"
+            ),
             datefmt="%Y-%m-%d %H:%M:%S",
         )
         file_handler.setFormatter(formatter)
@@ -185,7 +189,8 @@ def get_logger_by_name(name: str, preserve_structure: bool = False) -> logging.L
     Args:
         name (str): Custom name for the logger and log file.
                    Can include path separators (e.g., 'api/endpoints') to create nested structure.
-        preserve_structure (bool): If True and name contains path separators, preserve directory structure.
+        preserve_structure (bool): If True and the name contains path separators,
+            preserve the directory structure.
 
     Returns:
         logging.Logger: Logger with the given custom name.
@@ -197,7 +202,7 @@ def get_logger_by_name(name: str, preserve_structure: bool = False) -> logging.L
     return _create_logger(name)
 
 
-def suppress_library_loggers():
+def suppress_library_loggers() -> None:
     """
     Suppress verbose logging from common AI/ML libraries
     Call this early in your application startup
@@ -229,7 +234,7 @@ def suppress_library_loggers():
         logging.getLogger(logger_name).propagate = False
 
 
-def get_console_logger():
+def get_console_logger() -> logging.Logger:
     """
     Get a console logger with Rich formatting and proper logging format.
 
@@ -274,7 +279,7 @@ def get_console_logger():
     return _console_logger
 
 
-def configure_uvicorn_logging(force_terminal: bool = False, width: int = 200):
+def configure_uvicorn_logging(force_terminal: bool = False, width: int = 200) -> None:
     """
     Configure uvicorn and related loggers with Rich formatting.
 
@@ -309,3 +314,16 @@ def configure_uvicorn_logging(force_terminal: bool = False, width: int = 200):
         )
         handler.setFormatter(formatter)
         logger.addHandler(handler)
+
+
+def configure_logging(verbose: bool = False) -> None:
+    """Route the package's own log records to stderr at INFO (DEBUG with verbose)."""
+    logger = logging.getLogger("policy_assistant")
+    if logger.handlers:
+        logger.setLevel(logging.DEBUG if verbose else logging.INFO)
+        return
+    handler = logging.StreamHandler(sys.stderr)
+    handler.setFormatter(logging.Formatter("%(levelname)s %(name)s: %(message)s"))
+    logger.addHandler(handler)
+    logger.setLevel(logging.DEBUG if verbose else logging.INFO)
+    logger.propagate = False

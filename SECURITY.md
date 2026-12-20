@@ -1,21 +1,36 @@
 # Security Policy
 
-## Supported Versions
+## Supported versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Only the latest release on `main` receives security fixes.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+| Version | Supported |
+| ------- | --------- |
+| 1.x     | Yes       |
+| < 1.0   | No        |
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-Use this section to tell people how to report a vulnerability.
+Please **do not** open a public issue. Use GitHub's private vulnerability reporting:
+<https://github.com/Prabhath003/Insurance-Policy-Assistant/security/advisories/new>
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Include the affected component, steps to reproduce, and the impact you expect. You can expect:
+
+- an acknowledgement within 3 business days,
+- a triage decision (accepted, declined, or needs information) within 10 business days,
+- coordinated disclosure once a fix is released.
+
+## Scope and notes for reporters
+
+- The browser demo ships a Gemini key only when the maintainer sets the `GEMINI_API_KEY` secret.
+  Any key in a static bundle is public. Reports that a *restricted* demo key is visible in the
+  bundle are already known and out of scope; reports that a key is *unrestricted* or that the
+  restriction can be bypassed are in scope.
+- Prompt injection through policy text or user questions is in scope when it changes the answer
+  to disregard the provided sources or leaks the system prompt.
+- Denial-of-service against the public GitHub Pages site or the Gemini quota is out of scope.
+
+## Handling of secrets
+
+- Secrets live only in GitHub Actions secrets and are never written to the repository or logs.
+- `.env` files are git-ignored. Use `.env.example` as the template.
