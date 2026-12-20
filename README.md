@@ -11,7 +11,8 @@ configuration.
 
 ## Hosted chatbot
 
-**URL:** <https://prabhath003.github.io/Insurance-Policy-Assistant/>
+- **Walkthrough:** <https://prabhath003.github.io/Insurance-Policy-Assistant/>
+- **Live demo:** <https://prabhath003.github.io/Insurance-Policy-Assistant/demo/>
 
 The demo runs entirely in the browser. There is no server to sign into and no account.
 
@@ -20,7 +21,7 @@ The demo runs entirely in the browser. There is no server to sign into and no ac
 
 ## How to use it (step by step)
 
-1. **Open the link** above. The header shows the payer selector and which key mode is active.
+1. **Open the live demo** at the link above. The header shows the payer selector and which key mode is active. The walkthrough page at the root explains each step.
 2. **Choose a payer** from the dropdown (for example *UnitedHealthcare Commercial Medical Drug
    Policies*). Read the disclaimer under the selector.
 3. **Ask a question** in plain language. Include the procedure, drug or policy name when you
